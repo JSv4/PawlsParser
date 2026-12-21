@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 import pytest
+from contract_data_model.validation import validate
 
 from pdftokenizer import extract_tokens_from_pdf
 from pdftokenizer.types import PawlsPagePythonType
@@ -73,6 +74,8 @@ def test_pdfplumber_extraction(sample_pdf_bytes: bytes, expected_pdfplumber_toke
     tokens = extract_tokens_from_pdf(sample_pdf_bytes, force_ocr=False)
     assert isinstance(tokens, list), "Extracted tokens should be a list."
     assert tokens, "PdfPlumber extraction returned an empty list of tokens."
+    for page in tokens:
+        validate(page, "PawlsPagePythonType")
 
     # Because these data structures can have floating-point bounding boxes,
     # we might want to do more flexible comparisons, but here we do a direct check.
@@ -94,6 +97,8 @@ def test_tesseract_extraction(sample_pdf_bytes: bytes, expected_tesseract_tokens
     tokens = extract_tokens_from_pdf(sample_pdf_bytes, force_ocr=True)
     assert isinstance(tokens, list), "Extracted tokens should be a list."
     assert tokens, "Tesseract extraction returned an empty list of tokens."
+    for page in tokens:
+        validate(page, "PawlsPagePythonType")
 
     # Compare the length of the pages:
     assert len(tokens) == len(
