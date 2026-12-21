@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "pdftokenizer"
 dynamic = ["version"]
-description = ''
+description = "Tool to extract PAWLs tokens from PDFs"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
@@ -24,19 +24,22 @@ classifiers = [
 ]
 dependencies = [
   "pypdf",
-  "plasmapdf==0.1.1",
-  "pdfplumber==0.11.4",
-  "pytesseract==0.3.13",
-  "pdf2image==1.17.0",
+  "plasmapdf>=0.2.2,<0.3",
+  "pdfplumber>=0.11.0",
+  "pytesseract>=0.3.0",
+  "pdf2image>=1.17.0",
 ]
 
 [project.urls]
-Documentation = "https://github.com/JSv4/pdftokenizer#readme"
-Issues = "https://github.com/JSv4/pdftokenizer/issues"
-Source = "https://github.com/JSv4/pdftokenizer"
+Documentation = "https://github.com/JSv4/PawlsParser#readme"
+Issues = "https://github.com/JSv4/PawlsParser/issues"
+Source = "https://github.com/JSv4/PawlsParser"
 
 [tool.hatch.version]
 path = "src/pdftokenizer/__about__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["/src/pdftokenizer", "/tests", "/LICENSE.txt", "/README.md"]
 
 [tool.hatch.envs.types]
 extra-dependencies = [
@@ -62,12 +65,13 @@ fix = [
 
 [tool.hatch.envs.test]
 extra-dependencies = [
+  "contract-data-model[validate]>=0.1.1,<0.2",
   "pytest>=7.0.0",
   "pytest-cov>=4.0.0",
 ]
 [tool.hatch.envs.test.scripts]
 run = "pytest {args:tests}"
-cov = "pytest --cov {args:tests}"
+cov = "pytest --cov --cov-report=term --cov-report=xml {args:tests}"
 generate-fixtures = "python tests/generate_fixtures.py"
 
 [tool.coverage.run]
